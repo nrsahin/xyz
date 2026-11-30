@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Under Maintenance — Nazrul Mess</title>
+    <meta name="theme-color" content="#0a0f2a">
+    <link rel="icon" type="image/png" href="logo.png">
+    <style>
+        :root {
+            --navy: #0b1f4d;
+            --blue: #1e6fd9;
+            --gold: #d4af6a;
+            --paper: #eef4fb;
+            --bg1: #0a0f2a;
+            --bg2: #122452;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        html,
+        body {
+            margin: 0;
+            height: 100%;
+            background: radial-gradient(ellipse at 50% 30%, var(--bg2) 0%, var(--bg1) 70%);
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            overflow: hidden;
+        }
+        .stage {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 24px;
+            opacity: 0;
+            animation: fadeIn 0.7s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Pulsing rings behind the icon */
+        .ring-wrap {
+            position: relative;
+            width: 160px;
+            height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 28px;
+        }
+        .ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 2px solid rgba(212, 175, 106, 0.35);
+            animation: ringPulse 2.4s ease-out infinite;
+        }
+        .ring.r1 {
+            width: 100%;
+            height: 100%;
+        }
+        .ring.r2 {
+            width: 100%;
+            height: 100%;
+            animation-delay: 0.6s;
+        }
+        .ring.r3 {
+            width: 100%;
+            height: 100%;
+            animation-delay: 1.2s;
+        }
+        @keyframes ringPulse {
+            0% {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+            30% {
+                opacity: 0.9;
+            }
+            100% {
+                transform: scale(1.3);
+                opacity: 0;
+            }
+        }
+        .icon-badge {
+            position: relative;
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle, rgba(212, 175, 106, 0.2) 0%, rgba(30, 111, 217, 0.08) 60%, transparent 75%);
+            border: 2px solid rgba(212, 175, 106, 0.45);
+            animation: iconFloat 3s ease-in-out infinite;
+        }
+        @keyframes iconFloat {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-6px);
+            }
+        }
+        .icon-badge svg {
+            width: 44px;
+            height: 44px;
+        }
+        .icon-badge .wrench {
+            animation: wrenchSpin 3s ease-in-out infinite;
+        }
+        @keyframes wrenchSpin {
+            0%,
+            100% {
+                transform: rotate(-10deg);
+            }
+            50% {
+                transform: rotate(10deg);
+            }
+        }
+
+        h1 {
+            margin: 0;
+            color: var(--paper);
+            font-size: 26px;
+            font-weight: 700;
+            text-shadow: 0 2px 12px rgba(30, 111, 217, 0.5);
+        }
+        .subtitle {
+            margin: 6px 0 0;
+            color: var(--gold);
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+        p {
+            margin: 16px 0 0;
+            color: #b9c6e6;
+            font-size: 14px;
+            max-width: 340px;
+            line-height: 1.6;
+        }
+        .eta {
+            margin-top: 18px;
+            color: rgba(185, 198, 230, 0.6);
+            font-size: 12px;
+            letter-spacing: 0.5px;
+        }
+        .status-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--gold);
+            margin-right: 8px;
+            animation: dotPulse 1.4s ease-in-out infinite;
+        }
+        @keyframes dotPulse {
+            0%,
+            100% {
+                opacity: 0.3;
+                transform: scale(0.8);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stage">
+        <div class="ring-wrap">
+            <div class="ring r1"></div>
+            <div class="ring r2"></div>
+            <div class="ring r3"></div>
+            <div class="icon-badge">
+                <svg class="wrench" viewBox="0 0 24 24" fill="none" stroke="#d4af6a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                </svg>
+            </div>
+        </div>
+
+        <h1>🛠️ Under Maintenance</h1>
+        <div class="subtitle">Nazrul Mess Water Management</div>
+        <p>
+            We're currently performing scheduled maintenance to improve your experience.
+            The system will be back online shortly.
+        </p>
+        <!-- <div class="eta">
+            <span class="status-dot"></span>
+            Estimated return: <span id="etaText">in a few minutes</span>
+        </div> -->
+    </div>
+
+    <!-- <script>
+        // Optional: Show estimated time remaining
+        const etaText = document.getElementById('etaText');
+        const params = new URLSearchParams(location.search);
+        const etaMinutes = parseInt(params.get('eta')) || 5;
+
+        if (etaMinutes > 0) {
+            let minutes = etaMinutes;
+            let seconds = 0;
+
+            function updateEta() {
+                if (minutes === 0 && seconds === 0) {
+                    etaText.textContent = 'any moment now';
+                    return;
+                }
+                let display = '';
+                if (minutes > 0) display += `${minutes}m `;
+                display += `${seconds}s`;
+                etaText.textContent = `~${display}`;
+
+                if (seconds === 0) {
+                    if (minutes > 0) {
+                        minutes--;
+                        seconds = 59;
+                    }
+                } else {
+                    seconds--;
+                }
+            }
+
+            updateEta();
+            setInterval(updateEta, 1000);
+        }
+    </script> -->
+</body>
+</html>
